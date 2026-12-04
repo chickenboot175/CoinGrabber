@@ -1,7 +1,19 @@
+
+import javax.swing.JFrame;
+
 public class Runner {
-    private int time;
-    private int level;
-    public static void main(String[] args){
-        
-    }
+  public static void main(String[] args) {
+
+    JFrame frame = new JFrame("Coin Collector");
+
+    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+    // Create panel and add it to the frame
+    Screen panel = new Screen();
+
+    frame.add(panel);
+    frame.pack();
+    frame.setVisible(true);
+    panel.animate();
+  }
 }
