@@ -8,8 +8,7 @@ import javax.swing.JPanel;
 
 public class Screen extends JPanel implements KeyListener {
 
-  private Coin[] coins;
-  private Player player1, player2;
+  private CoinGrabber cg;
   private int level = 0;
   private int time = 0;
 
@@ -23,22 +22,9 @@ public class Screen extends JPanel implements KeyListener {
     setLayout(null);
     setFocusable(true);
     addKeyListener(this);
+    cg = new CoinGrabber(level, time);
 
-    // instantiate coins
-    coins = new Coin[100];
-
-    for (int i = 0; i < coins.length; i++) {
-      int x = (int)(Math.random() * 790);
-      int y = (int)(Math.random() * 590);
-      int speed = (int)(Math.random() * 4);
-      int type = (int)(Math.pow(Math.random(), 1.0 / (level + 1)) * 3);
-
-      coins[i] = new Coin(x, y, speed, type);
-    }
-
-    // instantiate players
-    player1 = new Player(400, 50);
-    player2 = new Player(400, 520);
+    
   }
 
   @Override
@@ -49,66 +35,9 @@ public class Screen extends JPanel implements KeyListener {
   @Override
   public void paintComponent(Graphics g) {
     super.paintComponent(g);
+    cg.drawEverything(g, level, time);
 
-    if (level == 0) {
-      // black bg
-      g.setColor(Color.BLACK);
-      g.fillRect(0, 0, 800, 600);
-
-      // game title in super tuff font
-      g.setColor(Color.YELLOW);
-      g.setFont(new Font("Comic Sans MS", Font.BOLD, 42));
-      g.drawString("COIN COLLECTOR", 209, 200);
-
-      // user instructions
-      g.setColor(Color.WHITE);
-      g.setFont(new Font("Comic Sans MS", Font.PLAIN, 22));
-      g.drawString("Click SPACEBAR to Start", 270, 270);
-
-      g.setColor(Color.WHITE);
-      g.setFont(new Font("Comic Sans MS", Font.PLAIN, 20));
-      g.drawString("Grab all the coins around the map, and get more than "
-                       + "your opponent!",
-                   75, 320);
-
-      g.setColor(Color.YELLOW);
-      g.setFont(new Font("Comic Sans MS", Font.PLAIN, 20));
-      g.drawString("Player 1: WASD", 330, 370);
-
-      g.setColor(Color.YELLOW);
-      g.setFont(new Font("Comic Sans MS", Font.PLAIN, 20));
-      g.drawString("Player 2: Arrow Keys", 300, 420);
-
-    } else if (time > 0) {
-      // gameplay bg
-      g.setColor(new Color(30, 30, 45));
-      g.fillRect(0, 0, 800, 600);
-
-      // draw players
-      player1.drawPlayer(g);
-      player2.drawPlayer(g);
-
-      // HUD showcase
-      g.setColor(Color.WHITE);
-      g.setFont(new Font("Comic Sans MS", Font.BOLD, 18));
-      g.drawString("Level: " + level, 20, 30);
-      g.drawString("Time: " + (time / 100), 690, 30);
-
-    } else {
-      // level complete after time is down
-      g.setColor(Color.BLACK);
-      g.fillRect(0, 0, 800, 600);
-
-      // complete text
-      g.setColor(Color.GREEN);
-      g.setFont(new Font("Comic Sans MS", Font.BOLD, 36));
-      g.drawString("Level " + level + " Complete!", 247, 250);
-
-      // instruction
-      g.setColor(Color.WHITE);
-      g.setFont(new Font("Comic Sans MS", Font.PLAIN, 22));
-      g.drawString("Click SPACEBAR for Level " + (level + 1), 256, 320);
-    }
+    
   }
 
   public void animate() {
@@ -125,30 +54,30 @@ public class Screen extends JPanel implements KeyListener {
 
         // player 1 movement
         if (w) {
-          player1.move(0, -3);
+          cg.movement(1, 1);
         }
         if (a) {
-          player1.move(-3, 0);
+          cg.movement(1, 2);
         }
         if (s) {
-          player1.move(0, 3);
+          cg.movement(1, 3);
         }
         if (d) {
-          player1.move(3, 0);
+          cg.movement(1, 4);
         }
 
         // player 2 movement
         if (up) {
-          player2.move(0, -3);
+          cg.movement(2, 1);
         }
         if (left) {
-          player2.move(-3, 0);
+          cg.movement(2, 2);
         }
         if (right) {
-          player2.move(3, 0);
+          cg.movement(2, 3);
         }
         if (down) {
-          player2.move(0, 3);
+          cg.movement(2, 4);
         }
       }
 
