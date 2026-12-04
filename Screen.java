@@ -58,12 +58,26 @@ public class Screen extends JPanel implements KeyListener {
       // game title in super tuff font
       g.setColor(Color.YELLOW);
       g.setFont(new Font("Comic Sans MS", Font.BOLD, 42));
-      g.drawString("COIN COLLECTOR", 209, 250);
+      g.drawString("COIN COLLECTOR", 209, 200);
 
       // user instructions
       g.setColor(Color.WHITE);
       g.setFont(new Font("Comic Sans MS", Font.PLAIN, 22));
-      g.drawString("Click SPACEBAR to Start", 270, 320);
+      g.drawString("Click SPACEBAR to Start", 270, 270);
+
+      g.setColor(Color.WHITE);
+      g.setFont(new Font("Comic Sans MS", Font.PLAIN, 20));
+      g.drawString("Grab all the coins around the map, and get more than "
+                       + "your opponent!",
+                   75, 320);
+
+      g.setColor(Color.YELLOW);
+      g.setFont(new Font("Comic Sans MS", Font.PLAIN, 20));
+      g.drawString("Player 1: WASD", 330, 370);
+
+      g.setColor(Color.YELLOW);
+      g.setFont(new Font("Comic Sans MS", Font.PLAIN, 20));
+      g.drawString("Player 2: Arrow Keys", 300, 420);
 
     } else if (time > 0) {
       // gameplay bg
