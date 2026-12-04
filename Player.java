@@ -4,10 +4,9 @@ import java.awt.Color;
 public class Player {
   private int x, y;
   private int score;
-  // we can implement a feature that makes your hitbox smaller everytime
   private int playerSize;
 
-  public Player(int x, int y) { // add more things too idk
+  public Player(int x, int y) {
     this.x = x;
     this.y = y;
     this.score = 0;
@@ -17,5 +16,24 @@ public class Player {
   public void drawPlayer(Graphics g) {
     g.setColor(Color.WHITE);
     g.fillOval(x, y, playerSize, playerSize);
+  }
+
+  public void move(int dx, int dy) {
+    x += dx;
+    y += dy;
+
+    // Screen boundaries
+    if (x < 0) {
+      x = 0;
+    }
+    if (x > 800 - playerSize) {
+      x = 800 - playerSize;
+    }
+    if (y < 0) {
+      y = 0;
+    }
+    if (y > 600 - playerSize) {
+      y = 600 - playerSize;
+    }
   }
 }
