@@ -19,7 +19,7 @@ public class CoinGrabber {
         double y = (Math.random() * 590);
         double speed = (Math.random() * 4);
         int type = (int)(Math.pow(Math.random(), 1.0 / (level + 1)) * 3);
-        double direction = (Math.random() * 360);
+        int direction = (int)(Math.random() * 360);
 
         coins[i] = new Coin(x, y, speed, type, direction);
         }
@@ -101,16 +101,37 @@ public class CoinGrabber {
         }
     }
     public void coin_movement(Graphics g){
-        
         for (Coin c : coins){
             c.move();
             c.drawCoin(g);
         }
     }
     public void coin_player_collision(){
+        //player1
         for (Coin c : coins){
-            
+            if (c.checkCollision(player1.getX(),player1.getY()) && !c.touchedBool()){
+                if (c.getType()==1){
+                    player1.addScore(1);
+                } else if (c.getType()==2){
+                    player1.addScore(3);
+                } else {
+                    player1.addScore(5);
+                }
+                c.getTouched();
+            }
+            //player2
+            if (c.checkCollision(player2.getX(),player2.getY()) && !c.touchedBool()){
+                if (c.getType()==1){
+                    player2.addScore(1);
+                } else if (c.getType()==2){
+                    player2.addScore(3);
+                } else {
+                    player2.addScore(10);
+                }
+                c.getTouched();
+            }
         }
+        
     }
     public void movement(int player, int direction){
         if (player==1){

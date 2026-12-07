@@ -14,6 +14,7 @@ public class Coin {
         this.speed = speed;
         this.type = type;
         this.direction = direction;
+        touched = false;
         x_vector = speed * Math.cos(direction);
         y_vector = speed * Math.sin(direction);
 
@@ -24,12 +25,23 @@ public class Coin {
     public double getY(){
         return y;
     }
+    public void getTouched(){
+        touched = !touched;
+    }
+    public boolean touchedBool(){
+        return touched;
+    }
+    public int getType(){
+        return type;
+    }
+
     public boolean checkCollision(double playerX, double playerY) {
         return playerX < x + 8 &&
             playerX + 30 > x &&
             playerY < y + 8 &&
             playerY + 30 > y;
     }
+
     public void move(){
         if(x+8+x_vector>=798 || x+x_vector<=8){
             x_vector = -x_vector;
@@ -42,45 +54,41 @@ public class Coin {
             y+=y_vector;
         }
     }
+
     public void drawCoin(Graphics g) {
-        int cx = (int)x;
-        int cy = (int)y;
+        if (!touched){
+            int cx = (int)x;
+            int cy = (int)y;
 
-        Color rim;
-        Color center;
-        Color shine;
+            Color rim;
+            Color center;
+            Color shine;
 
-        if (type == 1) {
-            // Bronze
-            rim = new Color(134, 69, 31);
-            center = new Color(205, 127, 50);
-            shine = new Color(255, 203, 145);
-        } else if (type == 2) {
-            // Silver
-            rim = new Color(115, 125, 140);
-            center = new Color(192, 192, 192);
-            shine = Color.WHITE;
-        } else {
-            // Gold
-            rim = new Color(180, 110, 0);
-            center = new Color(255, 215, 0);
-            shine = new Color(255, 255, 180);
+            if (type == 1) {
+                // Bronze
+                rim = new Color(134, 69, 31);
+                center = new Color(205, 127, 50);
+                shine = new Color(255, 203, 145);
+            } else if (type == 2) {
+                // Silver
+                rim = new Color(115, 125, 140);
+                center = new Color(192, 192, 192);
+                shine = Color.WHITE;
+            } else {
+                // Gold
+                rim = new Color(180, 110, 0);
+                center = new Color(255, 215, 0);
+                shine = new Color(255, 255, 180);
+            }
+
+            g.setColor(rim);
+            g.fillOval(cx, cy, 8, 8);
+
+            g.setColor(center);
+            g.fillOval(cx + 1, cy + 1, 6, 6);
+
+            g.setColor(shine);
+            g.fillOval(cx + 2, cy + 2, 2, 2);
         }
-
-        g.setColor(rim);
-        g.fillOval(cx, cy, 8, 8);
-
-        g.setColor(center);
-        g.fillOval(cx + 1, cy + 1, 6, 6);
-
-        g.setColor(shine);
-        g.fillOval(cx + 2, cy + 2, 2, 2);
     }
-    public void getTouched(){
-        touched = !touched;
-    }
-    public int getType(){
-        return type;
-    }
-
 }

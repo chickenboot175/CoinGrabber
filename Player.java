@@ -24,7 +24,9 @@ public class Player {
     g.setColor(Color.WHITE);
     g.fillOval(x, y, playerSize, playerSize);
   }
-
+  public void addScore(int score){
+    this.score+=score;
+  }
   public void move(int dx, int dy) {
     x += dx;
     y += dy;
