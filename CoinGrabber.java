@@ -7,6 +7,7 @@ import java.awt.event.KeyListener;
 import javax.swing.JPanel;
 
 public class CoinGrabber {
+    private Obstacle[] obstacles;
     private Coin[] coins;
     private Player player1, player2;
     public CoinGrabber(int level, int time){
@@ -18,8 +19,20 @@ public class CoinGrabber {
         int y = (int)(Math.random() * 590);
         int speed = (int)(Math.random() * 4);
         int type = (int)(Math.pow(Math.random(), 1.0 / (level + 1)) * 3);
+        int direction = (int)(Math.random() * 360);
 
-        coins[i] = new Coin(x, y, speed, type);
+        coins[i] = new Coin(x, y, speed, type, direction);
+        }
+
+        obstacles = new Obstacle[5];
+
+        for (int i = 0; i < obstacles.length; i++) {
+        int x = (int)(Math.random() * 790);
+        int y = (int)(Math.random() * 590);
+        int speed = (int)(Math.random() * 4);
+        int type = (int)(Math.pow(Math.random(), 1.0 / (level + 1)) * 3);
+
+        obstacles[i] = new Obstacle(x, y, size, speed);
         }
 
         // instantiate players
@@ -85,6 +98,11 @@ public class CoinGrabber {
             g.setColor(Color.WHITE);
             g.setFont(new Font("Comic Sans MS", Font.PLAIN, 22));
             g.drawString("Click SPACEBAR for Level " + (level + 1), 256, 320);
+        }
+    }
+    public void coin_movement(){
+        for (Coin c : coins){
+            c
         }
     }
     public void movement(int player, int direction){
