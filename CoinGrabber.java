@@ -15,11 +15,11 @@ public class CoinGrabber {
         coins = new Coin[100];
 
         for (int i = 0; i < coins.length; i++) {
-        int x = (int)(Math.random() * 790);
-        int y = (int)(Math.random() * 590);
-        int speed = (int)(Math.random() * 4);
+        double x = (Math.random() * 790);
+        double y = (Math.random() * 590);
+        double speed = (Math.random() * 4);
         int type = (int)(Math.pow(Math.random(), 1.0 / (level + 1)) * 3);
-        int direction = (int)(Math.random() * 360);
+        double direction = (Math.random() * 360);
 
         coins[i] = new Coin(x, y, speed, type, direction);
         }
@@ -100,9 +100,16 @@ public class CoinGrabber {
             g.drawString("Click SPACEBAR for Level " + (level + 1), 256, 320);
         }
     }
-    public void coin_movement(){
+    public void coin_movement(Graphics g){
+        
         for (Coin c : coins){
-            c
+            c.move();
+            c.drawCoin(g);
+        }
+    }
+    public void coin_player_collision(){
+        for (Coin c : coins){
+            
         }
     }
     public void movement(int player, int direction){

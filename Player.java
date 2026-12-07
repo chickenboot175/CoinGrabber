@@ -13,6 +13,13 @@ public class Player {
     this.playerSize = 30;
   }
 
+  public int getX(){
+    return x;
+  }
+  public int getY(){
+    return y;
+  }
+
   public void drawPlayer(Graphics g) {
     g.setColor(Color.WHITE);
     g.fillOval(x, y, playerSize, playerSize);
