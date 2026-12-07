@@ -78,11 +78,16 @@ public class CoinGrabber {
             player1.drawPlayer(g);
             player2.drawPlayer(g);
 
+            //draw coins
+            for (Coin c : coins){
+                c.drawCoin(g);
+            }
+
             // HUD showcase
             g.setColor(Color.WHITE);
             g.setFont(new Font("Comic Sans MS", Font.BOLD, 18));
             g.drawString("Level: " + level, 20, 30);
-            g.drawString("Time: " + (time / 100), 690, 30);
+            g.drawString("Time: " + (time / 100), 690, 30);       
 
         } else {
             // level complete after time is down
