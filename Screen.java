@@ -80,7 +80,7 @@ public class Screen extends JPanel implements KeyListener {
           cg.movement(2, 4);
         }
       }
-
+      cg.coin_player_collision();
       repaint();
     }
   }
@@ -89,9 +89,10 @@ public class Screen extends JPanel implements KeyListener {
   public void keyPressed(KeyEvent e) {
     // spacebar starts next level
     if (e.getKeyCode() == 32) {
-      if (time <= 0) {
+      if (time <= 0 && level<3) {
         level += 1;
-        time = 3000;
+        time = 1000;
+        cg.reset(level);
         repaint();
       }
     }

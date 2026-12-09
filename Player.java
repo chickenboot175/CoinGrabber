@@ -2,13 +2,15 @@ import java.awt.Graphics;
 import java.awt.Color;
 
 public class Player {
-  private int x, y;
+  private int x, y, ogx,ogy;
   private int score;
   private int playerSize;
 
   public Player(int x, int y) {
     this.x = x;
     this.y = y;
+    ogx = x;
+    ogy = y;
     this.score = 0;
     this.playerSize = 30;
   }
@@ -19,13 +21,22 @@ public class Player {
   public int getY(){
     return y;
   }
+  public int getScore(){
+    return score;
+  }
 
   public void drawPlayer(Graphics g) {
     g.setColor(Color.WHITE);
     g.fillOval(x, y, playerSize, playerSize);
   }
+
   public void addScore(int score){
     this.score+=score;
+  }
+  
+  public void ogPos(){
+    x=ogx;
+    y=ogy;
   }
   public void move(int dx, int dy) {
     x += dx;

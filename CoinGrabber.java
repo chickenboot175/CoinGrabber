@@ -1,10 +1,6 @@
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import javax.swing.JPanel;
 
 public class CoinGrabber {
     private Obstacle[] obstacles;
@@ -18,7 +14,7 @@ public class CoinGrabber {
         double x = (Math.random() * 790);
         double y = (Math.random() * 590);
         double speed = (Math.random() * 4);
-        int type = (int)(Math.pow(Math.random(), 1.0 / (level + 1)) * 3);
+        int type = (Math.random() < 0.35 - 0.10 * level) ? 0 : (Math.random() < (0.40 - 0.04 * level) / (0.65 + 0.10 * level)) ? 1 : 2;
         int direction = (int)(Math.random() * 360);
 
         coins[i] = new Coin(x, y, speed, type, direction);
@@ -79,6 +75,7 @@ public class CoinGrabber {
 
             //draw coins
             for (Coin c : coins){
+                c.move();
                 c.drawCoin(g);
             }
 
@@ -86,30 +83,67 @@ public class CoinGrabber {
             g.setColor(Color.WHITE);
             g.setFont(new Font("Comic Sans MS", Font.BOLD, 18));
             g.drawString("Level: " + level, 20, 30);
-            g.drawString("Time: " + (time / 100), 690, 30);       
+            g.drawString("Time: " + (time / 100), 690, 30); 
+            g.drawString("Player1 score: " + player1.getScore(), 20, 60);
+            g.drawString("Player2 score: " + player2.getScore(), 20, 90); 
+                  
 
         } else {
-            // level complete after time is down
-            g.setColor(Color.BLACK);
-            g.fillRect(0, 0, 800, 600);
+            if (level<3){
+                // level complete after time is down
+                g.setColor(Color.BLACK);
+                g.fillRect(0, 0, 800, 600);
 
-            // complete text
-            g.setColor(Color.GREEN);
-            g.setFont(new Font("Comic Sans MS", Font.BOLD, 36));
-            g.drawString("Level " + level + " Complete!", 247, 250);
+                // complete text
+                g.setColor(Color.GREEN);
+                g.setFont(new Font("Comic Sans MS", Font.BOLD, 36));
+                g.drawString("Level " + level + " Complete!", 247, 250);
 
-            // instruction
-            g.setColor(Color.WHITE);
-            g.setFont(new Font("Comic Sans MS", Font.PLAIN, 22));
-            g.drawString("Click SPACEBAR for Level " + (level + 1), 256, 320);
+                // instruction
+                g.setColor(Color.WHITE);
+                g.setFont(new Font("Comic Sans MS", Font.PLAIN, 22));
+                g.drawString("Click SPACEBAR for Level " + (level + 1), 256, 320);
+            } else {
+                 g.setColor(Color.BLACK);
+                g.fillRect(0, 0, 800, 600);
+
+                // complete text
+                g.setColor(Color.GREEN);
+                g.setFont(new Font("Comic Sans MS", Font.BOLD, 36));
+                g.drawString("Game Over!", 247, 250);
+
+                g.setColor(Color.WHITE);
+                g.setFont(new Font("Comic Sans MS", Font.PLAIN, 22));
+                g.drawString("Player1: "+player1.getScore() +"    Player2: "+ player2.getScore(), 200, 320);
+
+                g.setFont(new Font("Comic Sans MS", Font.BOLD, 30));
+                if (player1.getScore()>player2.getScore()){
+                    g.drawString("Player1 wins!", 256, 350);
+                } else {
+                    g.drawString("Player2 wins!", 256, 350);
+                }
+            }
+
+            
         }
     }
-    public void coin_movement(Graphics g){
-        for (Coin c : coins){
-            c.move();
-            c.drawCoin(g);
+
+    public void reset(int level){
+        coins = new Coin[100];
+
+        for (int i = 0; i < coins.length; i++) {
+            double x = (Math.random() * 790);
+            double y = (Math.random() * 590);
+            double speed = (2*level+Math.random() * 5);
+            int type = (Math.random() < 0.35 - 0.10 * level) ? 0 : (Math.random() < (0.40 - 0.04 * level) / (0.65 + 0.10 * level)) ? 1 : 2;
+            int direction = (int)(Math.random() * 360);
+
+            coins[i] = new Coin(x, y, speed, type, direction);
         }
+        player1.ogPos();
+        player2.ogPos();
     }
+
     public void coin_player_collision(){
         //player1
         for (Coin c : coins){
@@ -119,7 +153,7 @@ public class CoinGrabber {
                 } else if (c.getType()==2){
                     player1.addScore(3);
                 } else {
-                    player1.addScore(5);
+                    player1.addScore(10);
                 }
                 c.getTouched();
             }
@@ -138,31 +172,31 @@ public class CoinGrabber {
         
     }
     public void movement(int player, int direction){
-        if (player==1){
+        if (player == 1){
             if (direction == 1){
-                player1.move(0, -3);
+                player1.move(0, -5);
             }
             if (direction == 2){
-                player1.move(-3, 0);
+                player1.move(-5, 0);
             }
             if (direction == 3){
-                player1.move(0, 3);
+                player1.move(0, 5);
             }
             if (direction == 4){
-                player1.move(3, 0);
+                player1.move(5, 0);
             }
         } else {
             if (direction == 1){
-                player2.move(0, -3);
+                player2.move(0, -5);
             }
             if (direction == 2){
-                player2.move(-3, 0);
+                player2.move(-5, 0);
             }
             if (direction == 3){
-                player2.move(3, 0);
+                player2.move(5, 0);
             }
             if (direction == 4){
-                player2.move(0, 3);
+                player2.move(0, 5);
             }
         }
 

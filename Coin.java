@@ -64,12 +64,12 @@ public class Coin {
             Color center;
             Color shine;
 
-            if (type == 1) {
+            if (type == 0) {
                 // Bronze
                 rim = new Color(134, 69, 31);
                 center = new Color(205, 127, 50);
                 shine = new Color(255, 203, 145);
-            } else if (type == 2) {
+            } else if (type == 1) {
                 // Silver
                 rim = new Color(115, 125, 140);
                 center = new Color(192, 192, 192);
@@ -82,13 +82,13 @@ public class Coin {
             }
 
             g.setColor(rim);
-            g.fillOval(cx, cy, 8, 8);
+            g.fillOval(cx, cy, 16, 16);
 
             g.setColor(center);
-            g.fillOval(cx + 1, cy + 1, 6, 6);
+            g.fillOval(cx + 2, cy + 2, 12, 12);
 
             g.setColor(shine);
-            g.fillOval(cx + 2, cy + 2, 2, 2);
+            g.fillOval(cx + 4, cy + 4, 4, 4);
         }
     }
 }
