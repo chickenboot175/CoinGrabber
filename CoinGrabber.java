@@ -29,10 +29,9 @@ public class CoinGrabber {
         for (int i = 0; i < obstacles.length; i++) {
         int x = (int)(Math.random() * 790);
         int y = (int)(Math.random() * 590);
-        int speed = (int)(Math.random() * 4);
-        int type = (int)(Math.pow(Math.random(), 1.0 / (level + 1)) * 3);
+        int size = (int)(Math.random() * 4);
 
-        obstacles[i] = new Obstacle(x, y, size, speed);
+        obstacles[i] = new Obstacle(x, y, size);
         }
 
         // instantiate players
