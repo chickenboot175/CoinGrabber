@@ -8,9 +8,9 @@ public class CoinGrabber {
     private Player player1, player2;
     public CoinGrabber(int level, int time){
         // instantiate coins
-        coins = new Coin[100];
+        coins = new Coin[101];
 
-        for (int i = 0; i < coins.length; i++) {
+        for (int i = 0; i < coins.length-1; i++) {
         double x = (Math.random() * 790);
         double y = (Math.random() * 590);
         double speed = (Math.random() * 4);
@@ -18,6 +18,7 @@ public class CoinGrabber {
         int direction = (int)(Math.random() * 360);
 
         coins[i] = new Coin(x, y, speed, type, direction);
+        coins[100] = new Coin(x, y, 15, -1, 15);
         }
 
         obstacles = new Obstacle[5];
@@ -114,7 +115,7 @@ public class CoinGrabber {
 
                 g.setColor(Color.WHITE);
                 g.setFont(new Font("Comic Sans MS", Font.PLAIN, 22));
-                g.drawString("Player1: "+player1.getScore() +"    Player2: "+ player2.getScore(), 200, 320);
+                g.drawString("Player1: "+player1.getScore() +"    Player2: "+ player2.getScore(), 205, 320);
 
                 g.setFont(new Font("Comic Sans MS", Font.BOLD, 30));
                 if (player1.getScore()>player2.getScore()){
@@ -129,17 +130,19 @@ public class CoinGrabber {
     }
 
     public void reset(int level){
-        coins = new Coin[100];
+        coins = new Coin[101];
 
-        for (int i = 0; i < coins.length; i++) {
-            double x = (Math.random() * 790);
-            double y = (Math.random() * 590);
-            double speed = (2*level+Math.random() * 5);
-            int type = (Math.random() < 0.35 - 0.10 * level) ? 0 : (Math.random() < (0.40 - 0.04 * level) / (0.65 + 0.10 * level)) ? 1 : 2;
-            int direction = (int)(Math.random() * 360);
+        for (int i = 0; i < coins.length-1; i++) {
+        double x = (Math.random() * 790);
+        double y = (Math.random() * 590);
+        double speed = (Math.random() * 4);
+        int type = (Math.random() < 0.35 - 0.10 * level) ? 0 : (Math.random() < (0.40 - 0.04 * level) / (0.65 + 0.10 * level)) ? 1 : 2;
+        int direction = (int)(Math.random() * 360);
 
-            coins[i] = new Coin(x, y, speed, type, direction);
+        coins[i] = new Coin(x, y, speed, type, direction);
+        coins[100] = new Coin(x, y, 15, -1, 15);
         }
+
         player1.ogPos();
         player2.ogPos();
     }
@@ -147,27 +150,35 @@ public class CoinGrabber {
     public void coin_player_collision(){
         //player1
         for (Coin c : coins){
-            if (c.checkCollision(player1.getX(),player1.getY()) && !c.touchedBool()){
-                if (c.getType()==1){
+            if (c.checkCollision(player1.getX(),player1.getY()) && !c.touchedBool() && c.getTime()<=0){
+                if (c.getType()== 0){
                     player1.addScore(1);
-                } else if (c.getType()==2){
+                } else if (c.getType()== 1){
                     player1.addScore(3);
-                } else {
+                } else if (c.getType() == 2){
                     player1.addScore(10);
+                } else {
+                    player1.addScore(-150);
                 }
                 c.getTouched();
             }
             //player2
-            if (c.checkCollision(player2.getX(),player2.getY()) && !c.touchedBool()){
-                if (c.getType()==1){
+            if (c.checkCollision(player2.getX(),player2.getY()) && !c.touchedBool() && c.getTime()<=0){
+                if (c.getType()== 0){
                     player2.addScore(1);
-                } else if (c.getType()==2){
+                } else if (c.getType()== 1){
                     player2.addScore(3);
-                } else {
+                } else if (c.getType() == 2){
                     player2.addScore(10);
+                } else {
+                    player2.addScore(-150);
                 }
                 c.getTouched();
             }
+            if (c.getTime()>0){
+                c.passTime();
+            }
+            c.respawn();
         }
         
     }

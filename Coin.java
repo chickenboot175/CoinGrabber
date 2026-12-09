@@ -7,6 +7,7 @@ public class Coin {
     private int type; //which color value and that stuff
     private double x_vector, y_vector;
     private boolean touched;
+    private int time;
 
     public Coin(double x, double y, double speed, int type, int direction ){
         this.x = x;
@@ -26,7 +27,17 @@ public class Coin {
         return y;
     }
     public void getTouched(){
-        touched = !touched;
+        if (type == -1){
+            time += 1000;
+        } else {
+            touched = !touched;
+            time += 5000;
+        }
+    }
+    public void respawn(){
+        if (time<=0 && touched){
+            touched = !touched;
+        }
     }
     public boolean touchedBool(){
         return touched;
@@ -34,7 +45,9 @@ public class Coin {
     public int getType(){
         return type;
     }
-
+    public int getTime(){
+        return time;
+    }
     public boolean checkCollision(double playerX, double playerY) {
         return playerX < x + 8 &&
             playerX + 30 > x &&
@@ -42,6 +55,9 @@ public class Coin {
             playerY + 30 > y;
     }
 
+    public void passTime(){
+        time-=10;
+    }
     public void move(){
         if(x+8+x_vector>=798 || x+x_vector<=8){
             x_vector = -x_vector;
@@ -74,21 +90,31 @@ public class Coin {
                 rim = new Color(115, 125, 140);
                 center = new Color(192, 192, 192);
                 shine = Color.WHITE;
-            } else {
+            } else if (type == 2){
                 // Gold
                 rim = new Color(180, 110, 0);
                 center = new Color(255, 215, 0);
                 shine = new Color(255, 255, 180);
+            } else {
+                // Black
+                rim = new Color(30, 30, 30);
+                center = new Color(80, 80, 80);
+                shine = new Color(150, 150, 150);
             }
-
+            int size;
+            if (type == -1){
+                size = 40;
+            } else {
+                size = 16;
+            }
             g.setColor(rim);
-            g.fillOval(cx, cy, 16, 16);
+            g.fillOval(cx, cy, size, size);
 
             g.setColor(center);
-            g.fillOval(cx + 2, cy + 2, 12, 12);
+            g.fillOval(cx + size/8, cy + size/8, size/4*3, size/4*3);
 
             g.setColor(shine);
-            g.fillOval(cx + 4, cy + 4, 4, 4);
+            g.fillOval(cx + size/4, cy + size/4, size/4, size/4);
         }
     }
 }
