@@ -147,38 +147,40 @@ public class CoinGrabber {
         player2.ogPos();
     }
 
-    public void coin_player_collision(){
-        //player1
-        for (Coin c : coins){
-            if (c.checkCollision(player1.getX(),player1.getY()) && !c.touchedBool() && c.getTime()<=0){
-                if (c.getType()== 0){
-                    player1.addScore(1);
-                } else if (c.getType()== 1){
-                    player1.addScore(3);
-                } else if (c.getType() == 2){
-                    player1.addScore(10);
-                } else {
-                    player1.addScore(-150);
+    public void coin_player_collision(int level){
+        if (1<=level&&level<3){
+            //player1
+            for (Coin c : coins){
+                if (c.checkCollision(player1.getX(),player1.getY()) && !c.touchedBool() && c.getTime()<=0){
+                    if (c.getType()== 0){
+                        player1.addScore(1);
+                    } else if (c.getType()== 1){
+                        player1.addScore(3);
+                    } else if (c.getType() == 2){
+                        player1.addScore(10);
+                    } else {
+                        player1.addScore(-150);
+                    }
+                    c.getTouched();
                 }
-                c.getTouched();
-            }
-            //player2
-            if (c.checkCollision(player2.getX(),player2.getY()) && !c.touchedBool() && c.getTime()<=0){
-                if (c.getType()== 0){
-                    player2.addScore(1);
-                } else if (c.getType()== 1){
-                    player2.addScore(3);
-                } else if (c.getType() == 2){
-                    player2.addScore(10);
-                } else {
-                    player2.addScore(-150);
+                //player2
+                if (c.checkCollision(player2.getX(),player2.getY()) && !c.touchedBool() && c.getTime()<=0){
+                    if (c.getType()== 0){
+                        player2.addScore(1);
+                    } else if (c.getType()== 1){
+                        player2.addScore(3);
+                    } else if (c.getType() == 2){
+                        player2.addScore(10);
+                    } else {
+                        player2.addScore(-150);
+                    }
+                    c.getTouched();
                 }
-                c.getTouched();
+                if (c.getTime()>0){
+                    c.passTime();
+                }
+                c.respawn();
             }
-            if (c.getTime()>0){
-                c.passTime();
-            }
-            c.respawn();
         }
         
     }

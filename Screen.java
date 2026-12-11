@@ -80,7 +80,7 @@ public class Screen extends JPanel implements KeyListener {
           cg.movement(2, 4);
         }
       }
-      cg.coin_player_collision();
+      cg.coin_player_collision(level);
       repaint();
     }
   }
@@ -91,38 +91,43 @@ public class Screen extends JPanel implements KeyListener {
     if (e.getKeyCode() == 32) {
       if (time <= 0 && level<3) {
         level += 1;
-        time = 1000;
+        time = 3000;
         cg.reset(level);
         repaint();
       }
     }
 
     // player 1
-    if (e.getKeyCode() == 87) {
+    if (e.getKeyCode() == 87) {//w
       w = true;
     }
-    if (e.getKeyCode() == 65) {
+    if (e.getKeyCode() == 65) {//a
       a = true;
     }
-    if (e.getKeyCode() == 83) {
+    if (e.getKeyCode() == 83) {//s
       s = true;
     }
-    if (e.getKeyCode() == 68) {
+    if (e.getKeyCode() == 68) {//d 
       d = true;
     }
 
     // player 2
-    if (e.getKeyCode() == 38) {
+    if (e.getKeyCode() == 38) {//up key
       up = true;
     }
-    if (e.getKeyCode() == 37) {
+    if (e.getKeyCode() == 37) {//left key
       left = true;
     }
-    if (e.getKeyCode() == 39) {
+    if (e.getKeyCode() == 39) {//right key
       right = true;
     }
-    if (e.getKeyCode() == 40) {
+    if (e.getKeyCode() == 40) {//down key
       down = true;
+    }
+    if (e.getKeyCode() == 57){//9
+      time = 0;
+      level+=1;
+      cg.reset(level);
     }
   }
 

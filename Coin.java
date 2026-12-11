@@ -60,12 +60,12 @@ public class Coin {
     }
     public void move(){
         if(x+8+x_vector>=798 || x+x_vector<=8){
-            x_vector = -x_vector;
+            x_vector = -x_vector+(0.5-Math.random())*5;
         } else {
             x+=x_vector;
         }
         if(y+y_vector>=592 || y+y_vector<=8){
-            y_vector = -y_vector;
+            y_vector = -y_vector+(0.5-Math.random())*5;
         } else {
             y+=y_vector;
         }
