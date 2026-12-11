@@ -8,6 +8,7 @@ public class Coin {
     private double x_vector, y_vector;
     private boolean touched;
     private int time;
+    private int size;
 
     public Coin(double x, double y, double speed, int type, int direction ){
         this.x = x;
@@ -49,9 +50,9 @@ public class Coin {
         return time;
     }
     public boolean checkCollision(double playerX, double playerY) {
-        return playerX < x + 8 &&
+        return playerX < x + size &&
             playerX + 30 > x &&
-            playerY < y + 8 &&
+            playerY < y + size &&
             playerY + 30 > y;
     }
 
@@ -59,13 +60,22 @@ public class Coin {
         time-=10;
     }
     public void move(){
-        if(x+8+x_vector>=798 || x+x_vector<=8){
-            x_vector = -x_vector+(0.5-Math.random())*5;
+        if(x+x_vector>=800-size || x+x_vector<=size){
+            if (x>0) {
+                x_vector = -(x_vector+(1.5-Math.random())*5);
+            } else {
+                x_vector = -(x_vector+(1.5+Math.random())*5);
+            }
+            
         } else {
             x+=x_vector;
         }
-        if(y+y_vector>=592 || y+y_vector<=8){
-            y_vector = -y_vector+(0.5-Math.random())*5;
+        if(y+y_vector>=600-size || y+y_vector<=size){
+            if (x>0) {
+                y_vector = -(y_vector+(1.5-Math.random())*5);
+            } else {
+                y_vector = -(y_vector+(1.5+Math.random())*5);
+            }
         } else {
             y+=y_vector;
         }
@@ -101,7 +111,6 @@ public class Coin {
                 center = new Color(80, 80, 80);
                 shine = new Color(150, 150, 150);
             }
-            int size;
             if (type == -1){
                 size = 40;
             } else {

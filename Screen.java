@@ -9,20 +9,21 @@ import javax.swing.JPanel;
 public class Screen extends JPanel implements KeyListener {
 
   private CoinGrabber cg;
-  private int level = 0;
-  private int time = 0;
+  
 
   // Player 1 keybinds
   private volatile boolean w, a, s, d;
 
   // Player 2 keybinds
   private volatile boolean up, left, right, down;
+  //key9 set lvl
+  private int level;
 
   public Screen() {
     setLayout(null);
     setFocusable(true);
     addKeyListener(this);
-    cg = new CoinGrabber(level, time);
+    cg = new CoinGrabber();
 
     
   }
@@ -35,7 +36,7 @@ public class Screen extends JPanel implements KeyListener {
   @Override
   public void paintComponent(Graphics g) {
     super.paintComponent(g);
-    cg.drawEverything(g, level, time);
+    cg.drawEverything(g);
 
     
   }
@@ -49,8 +50,8 @@ public class Screen extends JPanel implements KeyListener {
         return;
       }
 
-      if (level > 0 && time > 0) {
-        time--;
+      if (cg.getLevel() > 0 && cg.getTime() > 0) {
+        cg.changeTime(-1);
 
         // player 1 movement
         if (w) {
@@ -80,22 +81,22 @@ public class Screen extends JPanel implements KeyListener {
           cg.movement(2, 4);
         }
       }
-      cg.coin_player_collision(level);
+      cg.coin_player_collision();
       repaint();
     }
   }
 
   @Override
   public void keyPressed(KeyEvent e) {
-    // spacebar starts next level
+    // spacebar starts next cg.getLevel()
     if (e.getKeyCode() == 32) {
-      if (time <= 0 && level<3) {
-        level += 1;
-        time = 3000;
-        cg.reset(level);
-        repaint();
+      if (cg.getTime() <= 0 && cg.getLevel()<3) {
+        cg.changeLevel(1);
+        cg.setTime(3000);
+        cg.reset();
       }
     }
+    
 
     // player 1
     if (e.getKeyCode() == 87) {//w
@@ -124,10 +125,23 @@ public class Screen extends JPanel implements KeyListener {
     if (e.getKeyCode() == 40) {//down key
       down = true;
     }
+    //key9 set level things
     if (e.getKeyCode() == 57){//9
-      time = 0;
-      level+=1;
-      cg.reset(level);
+      if (cg.getLevel()<3) {
+        cg.setLevel(level);
+        cg.setTime(3000);
+      }
+        cg.reset();
+    }
+    if (e.getKeyCode() == 49){//1
+      level = 1;
+
+    }
+    if (e.getKeyCode() == 50){//2
+      level = 2;
+    }
+    if (e.getKeyCode() == 51){//3
+      level = 3;
     }
   }
 

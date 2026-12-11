@@ -6,21 +6,11 @@ public class CoinGrabber {
     private Obstacle[] obstacles;
     private Coin[] coins;
     private Player player1, player2;
-    public CoinGrabber(int level, int time){
-        // instantiate coins
-        coins = new Coin[101];
+    private int level = 0;
+    private int time = 0;
 
-        for (int i = 0; i < coins.length-1; i++) {
-        double x = (Math.random() * 790);
-        double y = (Math.random() * 590);
-        double speed = (Math.random() * 4);
-        int type = (Math.random() < 0.35 - 0.10 * level) ? 0 : (Math.random() < (0.40 - 0.04 * level) / (0.65 + 0.10 * level)) ? 1 : 2;
-        int direction = (int)(Math.random() * 360);
-
-        coins[i] = new Coin(x, y, speed, type, direction);
-        coins[100] = new Coin(x, y, 15, -1, 15);
-        }
-
+    public CoinGrabber(){
+        makeDaCoins(1000);
         obstacles = new Obstacle[5];
 
         for (int i = 0; i < obstacles.length; i++) {
@@ -35,7 +25,23 @@ public class CoinGrabber {
         player1 = new Player(400, 50);
         player2 = new Player(400, 520);
     }
-    public void drawEverything(Graphics g, int level, int time){
+    private void makeDaCoins(int number){
+        // instantiate coins
+        coins = new Coin[number];
+
+        for (int i = 0; i < number-1; i++) {
+        double x = (Math.random() * 790);
+        double y = (Math.random() * 590);
+        double speed = (Math.random() * 4);
+        int type = (Math.random() < 0.35 - 0.10 * level) ? 0 : (Math.random() < (0.40 - 0.04 * level) / (0.65 + 0.10 * level)) ? 1 : 2;
+        int direction = (int)(Math.random() * 360);
+
+        coins[i] = new Coin(x, y, speed, type, direction);
+        coins[number-1] = new Coin(x, y, 15, -1, 15);
+        }
+    }
+
+    public void drawEverything(Graphics g){
         if (level == 0) {
             // black bg
             g.setColor(Color.BLACK);
@@ -129,26 +135,15 @@ public class CoinGrabber {
         }
     }
 
-    public void reset(int level){
-        coins = new Coin[101];
-
-        for (int i = 0; i < coins.length-1; i++) {
-        double x = (Math.random() * 790);
-        double y = (Math.random() * 590);
-        double speed = (Math.random() * 4);
-        int type = (Math.random() < 0.35 - 0.10 * level) ? 0 : (Math.random() < (0.40 - 0.04 * level) / (0.65 + 0.10 * level)) ? 1 : 2;
-        int direction = (int)(Math.random() * 360);
-
-        coins[i] = new Coin(x, y, speed, type, direction);
-        coins[100] = new Coin(x, y, 15, -1, 15);
-        }
+    public void reset(){
+        makeDaCoins(1000);
 
         player1.ogPos();
         player2.ogPos();
     }
 
-    public void coin_player_collision(int level){
-        if (1<=level&&level<3){
+    public void coin_player_collision(){
+        if (time>=0&&level<=3){
             //player1
             for (Coin c : coins){
                 if (c.checkCollision(player1.getX(),player1.getY()) && !c.touchedBool() && c.getTime()<=0){
@@ -213,5 +208,24 @@ public class CoinGrabber {
             }
         }
 
+    }
+    public int getTime(){
+        return time;
+    }
+    public void changeTime(int change){
+        time+=change;
+    }
+    public void setTime(int time){
+        this.time = time;
+    }
+
+    public int getLevel(){
+        return level;
+    }
+    public void changeLevel(int change){
+        level+=change;
+    }
+    public void setLevel(int newlevel){
+        this.level = newlevel;
     }
 }
