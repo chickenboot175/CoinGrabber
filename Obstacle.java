@@ -13,6 +13,9 @@ public class Obstacle {
         g.fillRect(x, y, size, size);
     }
     public boolean collides(int px, int py){
-        return px < x+size && px+30 > x && py < y+size && py+30 > y;
+        return collides(px, py, 30);
+    }
+    public boolean collides(double px, double py, int width){
+        return px < x+size && px+width > x && py < y+size && py+width > y;
     }
 }
