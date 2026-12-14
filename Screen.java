@@ -51,7 +51,6 @@ public class Screen extends JPanel implements KeyListener {
   }
 
   public void animate() {
-    if (timer != null) return; //this happens when the timer exists already
     timer = new javax.swing.Timer(10, event -> {//this is making the player move, coin collision check, and reduces the timer every 10 ms
       if (cg.getLevel() > 0 && cg.getTime() > 0) {
 
