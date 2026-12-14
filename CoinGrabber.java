@@ -10,15 +10,16 @@ public class CoinGrabber {
     private int time = 0;
 
     public CoinGrabber(){
-        makeDaCoins(1000);
         obstacles = new Obstacle[5];
 
         makeObstacles();
+        makeDaCoins(40);
 
         // instantiate players
         player1 = new Player(400, 50);
         player2 = new Player(400, 520);
-        player2.setColor(Color.CYAN);
+        player1.setColor(new Color(255, 120, 80));
+        player2.setColor(new Color(70, 205, 255));
     }
     private void makeObstacles(){
         for (int i = 0; i < obstacles.length; i++) {
@@ -39,6 +40,7 @@ public class CoinGrabber {
         coins[i] = new Coin(x, y, speed, type, direction);
         }
         coins[number-1] = new Coin(Math.random()*760, Math.random()*560, 1.5, -1, (int)(Math.random()*360));
+        for (Coin coin : coins) coin.placeOutsideObstacles(obstacles);
     }
 
     public void drawEverything(Graphics g){
@@ -78,14 +80,14 @@ public class CoinGrabber {
             g.fillRect(0, 0, 800, 600);
 
             for (Obstacle obstacle : obstacles) obstacle.draw(g);
-            // draw players
-            player1.drawPlayer(g);
-            player2.drawPlayer(g);
 
             //draw coins
             for (Coin c : coins){
                 c.drawCoin(g);
             }
+
+            player1.drawPlayer(g);
+            player2.drawPlayer(g);
 
             // HUD showcase
             g.setColor(Color.WHITE);
@@ -139,7 +141,7 @@ public class CoinGrabber {
     }
 
     public void reset(){
-        makeDaCoins(1000);
+        makeDaCoins(40 + (level-1)*10);
 
         player1.ogPos();
         player2.ogPos();
@@ -149,7 +151,7 @@ public class CoinGrabber {
         if (time>0 && level>=1 && level<=3){
             //player1
             for (Coin c : coins){
-                c.move();
+                c.move(obstacles);
                 if (c.checkCollision(player1.getX(),player1.getY()) && !c.touchedBool() && c.getTime()<=0){
                     if (c.getType()== 0){
                         player1.addScore(1);
@@ -178,7 +180,7 @@ public class CoinGrabber {
                 if (c.getTime()>0){
                     c.passTime();
                 }
-                c.respawn();
+                c.respawn(obstacles);
             }
         }
         
