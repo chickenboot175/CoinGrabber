@@ -120,19 +120,19 @@ public class CoinGrabber {
                 // complete text
                 g.setColor(Color.GREEN);
                 g.setFont(new Font("Comic Sans MS", Font.BOLD, 36));
-                g.drawString("Game Over!", 247, 250);
+                g.drawString("Game Over!", 302, 250);
 
                 g.setColor(Color.WHITE);
                 g.setFont(new Font("Comic Sans MS", Font.PLAIN, 22));
-                g.drawString("Player1: "+player1.getScore() +"    Player2: "+ player2.getScore(), 205, 320);
+                g.drawString("Player1: "+player1.getScore() +"    Player2: "+ player2.getScore(), 260, 320);
 
                 g.setFont(new Font("Comic Sans MS", Font.BOLD, 30));
                 if (player1.getScore()>player2.getScore()){
-                    g.drawString("Player1 wins!", 256, 350);
+                    g.drawString("Player1 wins!", 300, 400);
                 } else if (player2.getScore()>player1.getScore()) {
-                    g.drawString("Player2 wins!", 256, 350);
+                    g.drawString("Player2 wins!", 300, 400);
                 } else {
-                    g.drawString("Tie!", 256, 350);
+                    g.drawString("Tie!", 371, 350);
                 }
             }
 
