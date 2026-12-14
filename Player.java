@@ -29,8 +29,21 @@ public class Player {
   public void setColor(Color color){ this.color = color; }
 
   public void drawPlayer(Graphics g) {
+    // Small arcade robot sprite, within the original 30x30 hitbox.
+    g.setColor(new Color(20, 25, 40));
+    g.fillRoundRect(x, y+2, 30, 28, 8, 8);
     g.setColor(color);
-    g.fillOval(x, y, playerSize, playerSize);
+    g.fillRoundRect(x+3, y+3, 24, 22, 7, 7);
+    g.fillRect(x+5, y+24, 7, 5);
+    g.fillRect(x+18, y+24, 7, 5);
+    g.fillRect(x+13, y, 4, 5);
+    g.setColor(new Color(25, 35, 55));
+    g.fillRoundRect(x+5, y+7, 20, 12, 5, 5);
+    g.setColor(Color.WHITE);
+    g.fillRect(x+9, y+10, 4, 5);
+    g.fillRect(x+17, y+10, 4, 5);
+    g.setColor(color.brighter());
+    g.fillRect(x+10, y+21, 10, 2);
   }
 
   public void addScore(int score){
