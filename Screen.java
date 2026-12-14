@@ -131,9 +131,14 @@ public class Screen extends JPanel implements KeyListener {
     }
     //key9 set level things
     if (e.getKeyCode() == 57){//9
-      cg.setLevel(level);
+    if (level<=3){
       cg.setTime(3000);
       cg.reset();
+    } else {
+      cg.setTime(0);
+    }
+    cg.setLevel(level);
+      
     }
     if (e.getKeyCode() == 49){//1
       level = 1;
@@ -144,6 +149,9 @@ public class Screen extends JPanel implements KeyListener {
     }
     if (e.getKeyCode() == 51){//3
       level = 3;
+    }
+    if (e.getKeyCode() == 52){//4
+      level = 4;
     }
   }
 
