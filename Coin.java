@@ -38,11 +38,10 @@ public class Coin {
             time += 5000;
         }
     }
-    public void respawn(){
+    public void respawn(Obstacle[] obstacles){
         if (time<=0 && touched){
             touched = false;
-            x = Math.random() * (800-size);
-            y = Math.random() * (600-size);
+            placeOutsideObstacles(obstacles);
         }
     }
     public boolean touchedBool(){
@@ -64,20 +63,50 @@ public class Coin {
     public void passTime(){
         time-=10;
     }
-    public void move(){
+    public void placeOutsideObstacles(Obstacle[] obstacles){
+        boolean blocked;
+        do {
+            blocked = false;
+            x = Math.random() * (800-size);
+            y = Math.random() * (600-size);
+            for (Obstacle obstacle : obstacles) {
+                if (obstacle.collides(x, y, size)) blocked = true;
+            }
+        } while (blocked);
+    }
+
+    public void move(Obstacle[] obstacles){
         if (touched) return;
-        x += x_vector;
-        y += y_vector;
         boolean bounced = false;
-        if (x <= 0 || x >= 800-size) {
+        double oldX = x;
+        x += x_vector;
+        if (x < 0 || x > 800-size) {
             x = Math.max(0, Math.min(800-size, x));
             x_vector = -x_vector;
             bounced = true;
         }
-        if (y <= 0 || y >= 600-size) {
+        for (Obstacle obstacle : obstacles) {
+            if (obstacle.collides(x, y, size)) {
+                x = oldX;
+                x_vector = -x_vector;
+                bounced = true;
+                break;
+            }
+        }
+        double oldY = y;
+        y += y_vector;
+        if (y < 0 || y > 600-size) {
             y = Math.max(0, Math.min(600-size, y));
             y_vector = -y_vector;
             bounced = true;
+        }
+        for (Obstacle obstacle : obstacles) {
+            if (obstacle.collides(x, y, size)) {
+                y = oldY;
+                y_vector = -y_vector;
+                bounced = true;
+                break;
+            }
         }
         if (bounced && type != -1) {
             double currentSpeed = Math.hypot(x_vector, y_vector);
