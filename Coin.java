@@ -15,10 +15,13 @@ public class Coin {
         this.y = y;
         this.speed = speed;
         this.type = type;
-        this.direction = direction;
+        this.direction = Math.toRadians(direction);
+        size = type == -1 ? 40 : 16;
+        this.x = Math.max(0, Math.min(800-size, x));
+        this.y = Math.max(0, Math.min(600-size, y));
         touched = false;
-        x_vector = speed * Math.cos(direction);
-        y_vector = speed * Math.sin(direction);
+        x_vector = speed * Math.cos(this.direction);
+        y_vector = speed * Math.sin(this.direction);
 
     }
     public double getX(){
@@ -37,7 +40,9 @@ public class Coin {
     }
     public void respawn(){
         if (time<=0 && touched){
-            touched = !touched;
+            touched = false;
+            x = Math.random() * (800-size);
+            y = Math.random() * (600-size);
         }
     }
     public boolean touchedBool(){
@@ -60,24 +65,27 @@ public class Coin {
         time-=10;
     }
     public void move(){
-        if(x+x_vector>=800-size || x+x_vector<=size){
-            if (x>0) {
-                x_vector = -(x_vector+(1.5-Math.random())*5);
-            } else {
-                x_vector = -(x_vector+(1.5+Math.random())*5);
-            }
-            
-        } else {
-            x+=x_vector;
+        if (touched) return;
+        x += x_vector;
+        y += y_vector;
+        boolean bounced = false;
+        if (x <= 0 || x >= 800-size) {
+            x = Math.max(0, Math.min(800-size, x));
+            x_vector = -x_vector;
+            bounced = true;
         }
-        if(y+y_vector>=600-size || y+y_vector<=size){
-            if (x>0) {
-                y_vector = -(y_vector+(1.5-Math.random())*5);
-            } else {
-                y_vector = -(y_vector+(1.5+Math.random())*5);
+        if (y <= 0 || y >= 600-size) {
+            y = Math.max(0, Math.min(600-size, y));
+            y_vector = -y_vector;
+            bounced = true;
+        }
+        if (bounced && type != -1) {
+            double currentSpeed = Math.hypot(x_vector, y_vector);
+            if (currentSpeed > 0) {
+                double factor = Math.min(8, currentSpeed + 0.25) / currentSpeed;
+                x_vector *= factor;
+                y_vector *= factor;
             }
-        } else {
-            y+=y_vector;
         }
     }
 
@@ -110,11 +118,6 @@ public class Coin {
                 rim = new Color(30, 30, 30);
                 center = new Color(80, 80, 80);
                 shine = new Color(150, 150, 150);
-            }
-            if (type == -1){
-                size = 40;
-            } else {
-                size = 16;
             }
             g.setColor(rim);
             g.fillOval(cx, cy, size, size);
