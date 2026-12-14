@@ -25,11 +25,14 @@ public class Screen extends JPanel implements KeyListener {
     setFocusable(true);
     addKeyListener(this);
     cg = new CoinGrabber();
-    addFocusListener(new java.awt.event.FocusAdapter() {
-      public void focusLost(java.awt.event.FocusEvent e) {
-        w = a = s = d = up = left = right = down = false;
-      }
-    });
+    w = false;
+    a = false;
+    s = false;
+    d = false;
+    up = false;
+    down = false;
+    left = false;
+    right = false;
 
     
   }
