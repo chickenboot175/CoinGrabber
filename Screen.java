@@ -17,13 +17,19 @@ public class Screen extends JPanel implements KeyListener {
   // Player 2 keybinds
   private volatile boolean up, left, right, down;
   //key9 set lvl
-  private int level;
+  private int level = 1;
+  private javax.swing.Timer timer;
 
   public Screen() {
     setLayout(null);
     setFocusable(true);
     addKeyListener(this);
     cg = new CoinGrabber();
+    addFocusListener(new java.awt.event.FocusAdapter() {
+      public void focusLost(java.awt.event.FocusEvent e) {
+        w = a = s = d = up = left = right = down = false;
+      }
+    });
 
     
   }
@@ -42,16 +48,9 @@ public class Screen extends JPanel implements KeyListener {
   }
 
   public void animate() {
-    while (true) {
-      try {
-        Thread.sleep(10);
-      } catch (InterruptedException ex) {
-        Thread.currentThread().interrupt();
-        return;
-      }
-
+    if (timer != null) return;
+    timer = new javax.swing.Timer(10, event -> {
       if (cg.getLevel() > 0 && cg.getTime() > 0) {
-        cg.changeTime(-1);
 
         // player 1 movement
         if (w) {
@@ -80,10 +79,12 @@ public class Screen extends JPanel implements KeyListener {
         if (down) {
           cg.movement(2, 4);
         }
+        cg.coin_player_collision();
+        cg.changeTime(-1);
       }
-      cg.coin_player_collision();
       repaint();
-    }
+    });
+    timer.start();
   }
 
   @Override
@@ -127,11 +128,9 @@ public class Screen extends JPanel implements KeyListener {
     }
     //key9 set level things
     if (e.getKeyCode() == 57){//9
-      if (cg.getLevel()<3) {
-        cg.setLevel(level);
-        cg.setTime(3000);
-      }
-        cg.reset();
+      cg.setLevel(level);
+      cg.setTime(3000);
+      cg.reset();
     }
     if (e.getKeyCode() == 49){//1
       level = 1;
