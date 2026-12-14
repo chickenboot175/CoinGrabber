@@ -13,17 +13,17 @@ public class CoinGrabber {
         makeDaCoins(1000);
         obstacles = new Obstacle[5];
 
-        for (int i = 0; i < obstacles.length; i++) {
-        int x = (int)(Math.random() * 790);
-        int y = (int)(Math.random() * 590);
-        int size = (int)(Math.random() * 4);
-
-        obstacles[i] = new Obstacle(x, y, size);
-        }
+        makeObstacles();
 
         // instantiate players
         player1 = new Player(400, 50);
         player2 = new Player(400, 520);
+        player2.setColor(Color.CYAN);
+    }
+    private void makeObstacles(){
+        for (int i = 0; i < obstacles.length; i++) {
+            obstacles[i] = new Obstacle(100 + i*140, 180 + (i%2)*160, 35);
+        }
     }
     private void makeDaCoins(int number){
         // instantiate coins
@@ -32,13 +32,13 @@ public class CoinGrabber {
         for (int i = 0; i < number-1; i++) {
         double x = (Math.random() * 790);
         double y = (Math.random() * 590);
-        double speed = (Math.random() * 4);
+        double speed = 0.5 + Math.random() * 3.5;
         int type = (Math.random() < 0.35 - 0.10 * level) ? 0 : (Math.random() < (0.40 - 0.04 * level) / (0.65 + 0.10 * level)) ? 1 : 2;
         int direction = (int)(Math.random() * 360);
 
         coins[i] = new Coin(x, y, speed, type, direction);
-        coins[number-1] = new Coin(x, y, 15, -1, 15);
         }
+        coins[number-1] = new Coin(Math.random()*760, Math.random()*560, 1.5, -1, (int)(Math.random()*360));
     }
 
     public void drawEverything(Graphics g){
@@ -70,19 +70,20 @@ public class CoinGrabber {
             g.setColor(Color.YELLOW);
             g.setFont(new Font("Comic Sans MS", Font.PLAIN, 20));
             g.drawString("Player 2: Arrow Keys", 300, 420);
+            g.drawString("Avoid black coins and gray obstacles!", 210, 470);
 
         } else if (time > 0) {
             // gameplay bg
             g.setColor(new Color(30, 30, 45));
             g.fillRect(0, 0, 800, 600);
 
+            for (Obstacle obstacle : obstacles) obstacle.draw(g);
             // draw players
             player1.drawPlayer(g);
             player2.drawPlayer(g);
 
             //draw coins
             for (Coin c : coins){
-                c.move();
                 c.drawCoin(g);
             }
 
@@ -90,7 +91,7 @@ public class CoinGrabber {
             g.setColor(Color.WHITE);
             g.setFont(new Font("Comic Sans MS", Font.BOLD, 18));
             g.drawString("Level: " + level, 20, 30);
-            g.drawString("Time: " + (time / 100), 690, 30); 
+            g.drawString("Time: " + ((time + 99) / 100), 690, 30); 
             g.drawString("Player1 score: " + player1.getScore(), 20, 60);
             g.drawString("Player2 score: " + player2.getScore(), 20, 90); 
                   
@@ -126,8 +127,10 @@ public class CoinGrabber {
                 g.setFont(new Font("Comic Sans MS", Font.BOLD, 30));
                 if (player1.getScore()>player2.getScore()){
                     g.drawString("Player1 wins!", 256, 350);
-                } else {
+                } else if (player2.getScore()>player1.getScore()) {
                     g.drawString("Player2 wins!", 256, 350);
+                } else {
+                    g.drawString("Tie!", 256, 350);
                 }
             }
 
@@ -143,9 +146,10 @@ public class CoinGrabber {
     }
 
     public void coin_player_collision(){
-        if (time>=0&&level<=3){
+        if (time>0 && level>=1 && level<=3){
             //player1
             for (Coin c : coins){
+                c.move();
                 if (c.checkCollision(player1.getX(),player1.getY()) && !c.touchedBool() && c.getTime()<=0){
                     if (c.getType()== 0){
                         player1.addScore(1);
@@ -180,6 +184,9 @@ public class CoinGrabber {
         
     }
     public void movement(int player, int direction){
+        if (time <= 0 || level < 1 || level > 3) return;
+        Player moving = player == 1 ? player1 : player2;
+        int oldX = moving.getX(), oldY = moving.getY();
         if (player == 1){
             if (direction == 1){
                 player1.move(0, -5);
@@ -208,6 +215,12 @@ public class CoinGrabber {
             }
         }
 
+        for (Obstacle obstacle : obstacles) {
+            if (obstacle.collides(moving.getX(), moving.getY())) {
+                moving.move(oldX-moving.getX(), oldY-moving.getY());
+                break;
+            }
+        }
     }
     public int getTime(){
         return time;

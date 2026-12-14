@@ -5,6 +5,7 @@ public class Player {
   private int x, y, ogx,ogy;
   private int score;
   private int playerSize;
+  private Color color = Color.WHITE;
 
   public Player(int x, int y) {
     this.x = x;
@@ -25,8 +26,10 @@ public class Player {
     return score;
   }
 
+  public void setColor(Color color){ this.color = color; }
+
   public void drawPlayer(Graphics g) {
-    g.setColor(Color.WHITE);
+    g.setColor(color);
     g.fillOval(x, y, playerSize, playerSize);
   }
 
