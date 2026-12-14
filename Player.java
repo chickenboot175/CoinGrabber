@@ -29,7 +29,6 @@ public class Player {
   public void setColor(Color color){ this.color = color; }
 
   public void drawPlayer(Graphics g) {
-    // Small arcade robot sprite, within the original 30x30 hitbox.
     g.setColor(new Color(20, 25, 40));
     g.fillRoundRect(x, y+2, 30, 28, 8, 8);
     g.setColor(color);
